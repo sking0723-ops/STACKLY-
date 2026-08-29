@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stackly — Stackly — Smart Shopping</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#15171a;--muted:#68707a;--line:#e2e5e9;--gold:#e7b936;--green:#16834a;--soft:#eef8f2;--dark:#101722}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+.app{max-width:1180px;margin:auto;padding-bottom:40px}header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;display:flex;gap:20px;align-items:center;position:sticky;top:0;z-index:5}.logo{font-weight:950;font-size:25px}.logo span{color:#b18400}.beta{font-size:10px;border:1px solid #ddd;border-radius:7px;padding:3px 6px;color:#777}.search{flex:1;display:flex;border:1px solid #d7dbe0;border-radius:14px;background:#f8f9fa;padding:5px}.search input{flex:1;border:0;background:none;outline:0;padding:10px;font-size:16px}.search button,.primary{border:0;background:var(--dark);color:#fff;border-radius:11px;padding:11px 17px;font-weight:900}.list{border:1px solid #ddd;background:#fff;border-radius:12px;padding:11px 14px;font-weight:800}
+main{padding:20px}.hero{background:var(--dark);color:white;border-radius:20px;padding:25px}.hero h1{margin:0;font-size:34px;letter-spacing:-1px}.hero p{color:#b9c2cd}.inputrow{display:flex;gap:8px;margin-top:18px}.inputrow input{flex:1;border:0;border-radius:12px;padding:15px;font-size:16px}.inputrow button{background:var(--gold);color:#171717;border:0;border-radius:12px;padding:0 18px;font-weight:950}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{background:#273343;color:#e9edf2;border-radius:999px;padding:7px 10px;font-size:12px}.goal{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}.goal button{border:1px solid #4a5667;background:#172131;color:#fff;border-radius:10px;padding:9px 12px}.goal button.active{background:#fff;color:#111}
+h2{font-size:22px;margin:24px 0 8px}.muted{color:var(--muted)}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{display:block;font-size:25px;margin-top:4px;color:var(--green)}
+.storegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.store{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px}.best{border:2px solid var(--green);padding:14px}.store h3{margin:0}.final{font-size:25px;font-weight:950;margin-top:12px}.save{color:var(--green);font-weight:850}.offers{color:var(--muted);font-size:12px;margin-top:5px}.store button{width:100%;margin-top:12px;border:0;border-radius:9px;padding:10px;font-weight:850;background:#edf0f3}.best button{background:var(--green);color:#fff}
+.columns{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.line{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:9px}.line:last-child{border:0}.amt{margin-left:auto;color:var(--green);font-weight:900}.valid{background:var(--soft);border:1px solid #cde8d8;color:var(--green);border-radius:10px;padding:10px;margin-top:10px;font-weight:800}.coupon{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}.type{font-size:10px;font-weight:900;background:#edf0f3;padding:5px;border-radius:5px}.coupon small{display:block;color:var(--muted)}.coupon .add{margin-left:auto;border:1px solid #c6ccd3;background:white;border-radius:50%;width:28px;height:28px}.notice{margin-top:12px;background:#fff9e8;border:1px solid #eadcae;padding:11px;border-radius:10px;color:#64572c;font-size:12px}
+.multi{margin-top:14px}.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin:8px 0;display:flex;align-items:center;gap:12px}.item input{width:20px;height:20px}.item b{flex:1}.item span{color:var(--muted);font-size:13px}
+@media(max-width:850px){header{flex-wrap:wrap}.search{flex-basis:100%;order:3}.summary{grid-template-columns:repeat(2,1fr)}.storegrid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.hero h1{font-size:28px}.app main{padding:12px}.list{margin-left:auto}}
+
+<style>
+.toplinks{display:flex;gap:6px;flex-wrap:wrap}.toplinks button{border:1px solid #ddd;background:#fff;border-radius:10px;padding:9px 10px;font-weight:750;font-size:12px}
+.info-page{background:#fff;border:1px solid #e2e5e9;border-radius:18px;padding:22px;margin-top:18px}
+.info-page h1{margin-top:0}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.info-card{background:#f7f8fa;border:1px solid #e2e5e9;border-radius:14px;padding:15px}
+.pricing{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.plan{border:1px solid #ddd;border-radius:16px;padding:18px}.plan.vip{border:2px solid #d3a51f;background:#fffaf0}.plan h3{margin:0}.plan .price{font-size:30px;font-weight:950;margin:10px 0}.plan ul{padding-left:20px;color:#59616b}.cta{border:0;border-radius:11px;background:#111;color:white;padding:12px 16px;font-weight:900}.gold{background:#e7b936;color:#111}.chatbox{background:#f7f8fa;border:1px solid #e2e5e9;border-radius:15px;padding:15px}.messages{min-height:150px;max-height:260px;overflow:auto;margin-bottom:10px}.msg{padding:10px 12px;border-radius:12px;margin:7px 0;max-width:85%}.ai{background:#e8f4ff}.user{background:#111;color:white;margin-left:auto}.chatrow{display:flex;gap:7px}.chatrow input{flex:1;border:1px solid #d5d9de;border-radius:11px;padding:12px;font-size:16px}.video-box{background:#111722;color:white;border-radius:16px;padding:20px;text-align:center}.video-screen{height:210px;border-radius:12px;background:linear-gradient(135deg,#121d2b,#243550);display:grid;place-items:center;margin-bottom:14px}.play{width:64px;height:64px;border-radius:50%;border:0;background:#e7b936;font-size:25px}.video-step{font-weight:850}.legal-note{font-size:12px;color:#6a5c2f;background:#fff9e8;border:1px solid #eadcae;border-radius:11px;padding:11px;margin-top:12px}
+@media(max-width:850px){.toplinks{order:4;width:100%;overflow:auto;flex-wrap:nowrap}.toplinks button{white-space:nowrap}.info-grid,.pricing{grid-template-columns:1fr}}
+
+<style>
+.helpchat{border:1px solid #e2e5e9;background:#fff;border-radius:16px;padding:15px;margin-top:14px}.quickq{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.quickq button{border:1px solid #d8dce1;background:#f7f8fa;border-radius:999px;padding:9px 11px;font-weight:700}.chatmsgs{height:260px;overflow:auto;border:1px solid #e1e4e8;border-radius:12px;padding:10px;background:#fafbfc}.bubble{max-width:85%;padding:10px 12px;border-radius:12px;margin:7px 0;font-size:14px}.bot{background:#eef2f6}.me{background:#111;color:#fff;margin-left:auto}.chatinput{display:flex;gap:7px;margin-top:9px}.chatinput input{flex:1;min-width:0;border:1px solid #d5d9de;border-radius:11px;padding:12px;font-size:16px}.chatinput button{border:0;border-radius:11px;background:#111;color:#fff;padding:0 15px;font-weight:900}.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feature{background:#f7f8fa;border:1px solid #e2e5e9;border-radius:14px;padding:14px}.feature h3{margin:0 0 5px}.roadmap{margin-top:15px}.roadmap li{margin:9px 0;color:#4f5863}.membershipprice{font-size:30px;font-weight:950;color:#16834a}
+@media(max-width:850px){.featuregrid{grid-template-columns:1fr}}
+
+<style>
+.sf-visual{height:72px;border-radius:14px;background:linear-gradient(135deg,#f6f7f8,#edf1ee);display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 14px;border:1px solid #e1e5e8}
+.sf-icon{width:42px;height:42px;border-radius:11px;background:#fff;border:1px solid #dfe3e6;display:grid;place-items:center;font-size:21px}
+.sf-arrow{color:#9aa1a8;font-weight:900}
+.stack-result{margin-top:16px;background:#fff;border:1px solid #dce3e7;border-radius:16px;padding:16px}
+.stack-result.best{border:2px solid #16834a;background:#fbfffc}
+.stack-result h3{margin:0 0 5px}
+.stack-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stack-actions button{border:0;border-radius:10px;padding:11px 14px;font-weight:900}
+.stack-actions .primary-stack{background:#16834a;color:white}
+.stack-actions .secondary-stack{background:#eef0f2;color:#17191d}
+.locked{position:relative;overflow:hidden}
+.locked .blurred{filter:blur(4px);opacity:.45;user-select:none}
+.unlockbar{background:#111;color:white;border-radius:12px;padding:13px;margin-top:10px}
+.smallnote{font-size:12px;color:#737b84}
+.sf-photo{width:100%;height:150px;border-radius:16px;background:linear-gradient(135deg,#f3f4f5,#e5e9e7);display:grid;place-items:center;margin:12px 0;overflow:hidden}
+.sf-photo .scene{display:flex;gap:13px;align-items:center;transform:scale(1.05)}
+.sf-product{width:70px;height:82px;background:white;border:1px solid #d7dcdf;border-radius:10px;display:grid;place-items:center;font-size:30px;box-shadow:0 3px 10px #0000000d}
+</style>
+</style>
+</style>
+</style>
+
+<style id="stackly-theme">
+:root{
+ --bg:#f5f6f8;
+ --card:#ffffff;
+ --ink:#15171a;
+ --muted:#68707a;
+ --line:#e2e5e9;
+ --gold:#e7b936;
+ --green:#16834a;
+ --soft:#eef8f2;
+ --dark:#101722;
+ --font:"Arial Black","Avenir Next Condensed","Helvetica Neue",Arial,sans-serif;
+}
+html{font-size:12px}
+body{font-family:var(--font);font-size:12px;background:var(--bg);color:var(--ink)}
+h1,h2,h3,h4,b,strong,button,.logo,.pill,.chip{font-family:var(--font);font-weight:900}
+h1{font-size:28px;letter-spacing:-.5px}
+h2{font-size:18px}
+h3{font-size:14px}
+p,.muted,.smallnote{font-family:var(--font);font-size:12px;line-height:1.45}
+button,input,select,textarea{font-family:var(--font);font-size:12px}
+.logo{font-size:22px;letter-spacing:-.8px}
+.hero{background:var(--dark)}
+.primary,.cta{background:var(--dark);font-weight:900}
+.gold,.gold.cta{background:var(--gold);color:#15171a}
+.save,.membershipprice,.amt{color:var(--green)}
+.plan.vip,.best{border-color:var(--green)}
+.info-page,.panel,.store,.stat,.item,.feature,.stack-result{border-color:var(--line)}
+</style>
+
+<style id="stackly-layout-v3">
+:root{
+  --sl-bg:#f7f7f5;
+  --sl-navy:#142238;
+  --sl-navy2:#20334d;
+  --sl-white:#fff;
+  --sl-ink:#17202b;
+  --sl-muted:#6d7580;
+  --sl-gold:#e8bd3d;
+  --sl-green:#42b873;
+  --sl-chip:#5f7692;
+  --sl-border:#e4e7eb;
+  --sl-font:"Arial Black","Avenir Next Condensed","Helvetica Neue",Arial,sans-serif;
+}
+html{font-size:12px}
+body{
+  margin:0;
+  background:var(--sl-bg);
+  color:var(--sl-ink);
+  font-family:var(--sl-font);
+  font-size:12px;
+}
+header,.topbar,.nav,.navbar{
+  background:var(--sl-white)!important;
+}
+button,input,select,textarea{
+  font-family:var(--sl-font);
+  font-size:12px;
+}
+h1,h2,h3,h4,strong,b,.logo,.pill,.chip,button{
+  font-family:var(--sl-font);
+  font-weight:900;
+}
+h1{font-size:28px;line-height:1.08;letter-spacing:-.6px}
+h2{font-size:18px}
+h3{font-size:14px}
+p{font-size:12px;line-height:1.45}
+
+/* Main DealFuse-like shell */
+main,.container,.page,.content{
+  max-width:1180px;
+}
+.hero{
+  background:linear-gradient(135deg,var(--sl-navy),var(--sl-navy2))!important;
+  color:#fff!important;
+  border-radius:22px!important;
+  padding:28px!important;
+  box-shadow:0 8px 24px rgba(20,34,56,.10);
+}
+.hero h1,.hero h2,.hero h3,.hero p{color:#fff!important}
+.hero input,.hero .search,.hero textarea{
+  background:#fff!important;
+  color:var(--sl-ink)!important;
+  border:0!important;
+  border-radius:14px!important;
+}
+.hero button,.primary,.cta{
+  background:var(--sl-navy)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.25)!important;
+  border-radius:12px!important;
+  font-weight:900;
+}
+.search-row{gap:10px!important}
+.retailer-chip,.store-chip,.chip{
+  background:var(--sl-chip)!important;
+  color:#fff!important;
+  border:0!important;
+  border-radius:999px!important;
+  padding:8px 12px!important;
+  font-size:12px!important;
+}
+.filter-chip,.sort-chip{
+  background:#fff!important;
+  color:var(--sl-ink)!important;
+  border:1px solid rgba(255,255,255,.35)!important;
+  border-radius:10px!important;
+}
+.save,.savings,.membershipprice,.amt{
+  color:var(--sl-green)!important;
+}
+.card,.panel,.store,.stat,.item,.feature,.stack-result{
+  background:#fff!important;
+  border:1px solid var(--sl-border)!important;
+  border-radius:16px!important;
+}
+.shopping-list,.list{
+  background:transparent!important;
+}
+.item{
+  padding:16px!important;
+  margin-bottom:10px!important;
+}
+.item input[type="checkbox"]{
+  accent-color:var(--sl-green);
+  transform:scale(1.15);
+}
+.pill{
+  border-radius:999px!important;
+}
+.gold,.gold.cta{
+  background:var(--sl-gold)!important;
+  color:#17202b!important;
+}
+</style>
+
+<style id="stackly-reference-layout-css">
+.stackly-reference-layout{max-width:1180px;margin:0 auto;padding:18px 18px 60px}
+.stackly-mini-label{font-size:22px;letter-spacing:-.5px;margin-bottom:10px}
+.stackly-mini-label span{font-size:9px;color:#8a9097;margin-left:5px}
+.stackly-search-row{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.stackly-search-row input{flex:1;min-width:0;padding:14px 16px;border:1px solid #ddd;border-radius:12px;background:#fff}
+.stackly-search-row button{padding:14px 18px;border:0;border-radius:12px;background:#17263b;color:#fff;font-weight:900}
+.stackly-hero{background:linear-gradient(135deg,#142238,#20334d);color:#fff;border-radius:22px;padding:28px;margin-bottom:22px}
+.stackly-hero h1{margin:0 0 10px}
+.stackly-hero p{max-width:950px;margin:0 0 18px;color:#edf2f7}
+.stackly-big-search input{width:100%;box-sizing:border-box;padding:17px 18px;border:0;border-radius:13px;font-weight:700}
+.stackly-retailers,.stackly-filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.stackly-retailers button{background:#607895;color:#fff;border:0;border-radius:999px;padding:8px 12px;font-weight:900}
+.stackly-filters button{background:#fff;color:#17263b;border:0;border-radius:10px;padding:9px 13px;font-weight:900}
+.stackly-section-title{margin:20px 0 10px}
+.stackly-list{display:grid;gap:10px}
+.stackly-list label{background:#fff;border:1px solid #e3e6e9;border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;font-weight:900}
+.stackly-list input{accent-color:#42b873}
+@media(max-width:700px){
+ .stackly-reference-layout{padding:12px 12px 40px}
+ .stackly-search-row{align-items:stretch}
+ .stackly-search-row{flex-direction:column}
+ .stackly-search-row input,.stackly-search-row button{width:100%;box-sizing:border-box}
+ .stackly-hero{padding:20px;border-radius:18px}
+ .stackly-hero h1{font-size:24px}
+}
+</style>
+
+<style id="stackly-sales-home">
+.stackly-value-strip{max-width:1180px;margin:0 auto;padding:8px 18px 0}
+.stackly-value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stackly-value-card{background:#fff;border:1px solid #e3e6e9;border-radius:14px;padding:13px 14px}
+.stackly-value-card .icon{font-size:20px;float:left;margin-right:9px}
+.stackly-value-card strong{display:block;font-size:12px;margin-bottom:3px}
+.stackly-value-card span{display:block;color:#6d7580;font-family:var(--sl-font);font-size:11px;line-height:1.35}
+.stackly-promo{max-width:1180px;margin:14px auto 0;padding:0 18px}
+.stackly-promo-inner{background:linear-gradient(135deg,#182b45,#243b59);border-radius:18px;padding:18px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.stackly-promo-inner h2{margin:0 0 5px;font-size:17px}
+.stackly-promo-inner p{margin:0;color:#dce5ee;font-size:12px}
+.stackly-promo-btn{background:#e8bd3d;color:#142238;border:0;border-radius:10px;padding:12px 16px;font-weight:900;white-space:nowrap}
+.stackly-stack-demo{max-width:1180px;margin:18px auto 0;padding:0 18px}
+.stackly-stack-demo h2{margin:0 0 9px}
+.stackly-demo-card{background:#fff;border:1px solid #e1e5e8;border-radius:18px;padding:17px}
+.stackly-demo-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.stackly-demo-top h3{margin:0 0 4px}
+.stackly-demo-top p{margin:0;color:#6d7580}
+.stackly-savings{font-size:18px;font-weight:900;color:#16834a;white-space:nowrap}
+.stackly-offers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:13px}
+.stackly-offer{background:#f6f8f7;border-radius:11px;padding:11px;border:1px solid #e5e9e7}
+.stackly-offer b{display:block;font-size:11px}
+.stackly-offer span{font-size:11px;color:#16834a;font-weight:900}
+.stackly-demo-footer{margin-top:13px;padding-top:12px;border-top:1px solid #e7e9ec;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stackly-demo-footer span{color:#6d7580;font-size:11px}
+.stackly-demo-footer button{background:#142238;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:900}
+.stackly-member-callout{max-width:1180px;margin:16px auto 0;padding:0 18px}
+.stackly-member-inner{background:#fff8df;border:1px solid #ecd37b;border-radius:16px;padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.stackly-member-inner strong{font-size:13px}
+.stackly-member-inner span{display:block;color:#6d7580;font-size:11px;margin-top:3px}
+.stackly-member-price{font-size:14px;font-weight:900;white-space:nowrap}
+@media(max-width:800px){
+ .stackly-value-grid{grid-template-columns:repeat(2,1fr)}
+ .stackly-promo-inner{display:block}
+ .stackly-promo-btn{margin-top:12px}
+ .stackly-offers{grid-template-columns:repeat(2,1fr)}
+ .stackly-demo-top{display:block}
+ .stackly-savings{margin-top:8px}
+ .stackly-demo-footer,.stackly-member-inner{display:block}
+ .stackly-demo-footer button{margin-top:9px;width:100%}
+ .stackly-member-price{margin-top:8px}
+}
+</style>
+</head>
+<body>
+
+<section class="stackly-value-strip" aria-label="Why Stackly">
+  <div class="stackly-value-grid">
+    <div class="stackly-value-card"><span class="icon">🔎</span><strong>We Find the Offers</strong><span>Search authorized coupon and retailer sources for your items.</span></div>
+    <div class="stackly-value-card"><span class="icon">🧩</span><strong>We Build the Stack</strong><span>Match compatible sales, coupons, rewards and cashback.</span></div>
+    <div class="stackly-value-card"><span class="icon">🏪</span><strong>We Compare Stores</strong><span>See which participating store gives you the best deal.</span></div>
+    <div class="stackly-value-card"><span class="icon">🛒</span><strong>You Get the Plan</strong><span>Follow one simple shopping plan instead of doing the research.</span></div>
+  </div>
+</section>
+
+<section class="stackly-promo">
+  <div class="stackly-promo-inner">
+    <div>
+      <h2>Stop hunting for coupons. Let Stackly build your stack.</h2>
+      <p>Tell us what you're buying. Stackly is designed to find the strongest compatible offers and turn them into one easy shopping plan.</p>
+    </div>
+    <button class="stackly-promo-btn" type="button" onclick="showMembership && showMembership()">Try Stackly Free for 5 Days →</button>
+  </div>
+</section>
+
+<section class="stackly-stack-demo" aria-label="Automatic stacking preview">
+  <h2>See what Stackly does for you</h2>
+  <div class="stackly-demo-card">
+    <div class="stackly-demo-top">
+      <div>
+        <h3>Example: Tide PODS 42 ct</h3>
+        <p>Stackly checks the offers and calculates the strongest compatible combination.</p>
+      </div>
+      <div class="stackly-savings">Save $12.50*</div>
+    </div>
+    <div class="stackly-offers">
+      <div class="stackly-offer"><b>🏷️ Store Sale</b><span>Applied</span></div>
+      <div class="stackly-offer"><b>🎟️ Manufacturer Coupon</b><span>Matched</span></div>
+      <div class="stackly-offer"><b>🎁 Store Reward</b><span>Matched</span></div>
+      <div class="stackly-offer"><b>💵 Cashback</b><span>Checked</span></div>
+    </div>
+    <div class="stackly-demo-footer">
+      <span>*Illustrative example. Final eligibility and savings depend on current offers, retailer rules and customer eligibility.</span>
+      <button type="button" onclick="showMembership && showMembership()">Build My Stack →</button>
+    </div>
+  </div>
+</section>
+
+<section class="stackly-member-callout">
+  <div class="stackly-member-inner">
+    <div><strong>Membership unlocks the work Stackly does for you.</strong><span>5-day free trial, then $5.99/month. Cancel anytime.</span></div>
+    <div class="stackly-member-price">$5.99/month</div>
+  </div>
+</section>
+
+<section class="stackly-reference-layout" aria-label="Stackly shopping search">
+  <div class="stackly-mini-label">STACKLY <span>BETA</span></div>
+  <div class="stackly-search-row">
+    <input id="stacklyQuickSearch" type="text"
+      placeholder="laundry detergent, paper towels, toilet paper"
+      aria-label="What are you buying?">
+    <button type="button" onclick="stacklySearch()">Find My Deals</button>
+  </div>
+
+  <div class="stackly-hero">
+    <h1>Build your best shopping trip.</h1>
+    <p>Search one item or tell Stackly everything you need. We'll compare stores and show the strongest coupon stacks in one place.</p>
+    <div class="stackly-big-search">
+      <input type="text" placeholder="laundry detergent, paper towels, toilet paper"
+        aria-label="Shopping list">
+    </div>
+
+    <div class="stackly-retailers">
+      <button>✓ CVS</button>
+      <button>✓ Walgreens</button>
+      <button>✓ Target</button>
+      <button>✓ Walmart</button>
+      <button>✓ Kroger</button>
+      <button>+ more</button>
+    </div>
+
+    <div class="stackly-filters">
+      <button>🔥 Lowest total</button>
+      <button>🏪 Best store</button>
+      <button>🧩 Most stackable</button>
+      <button>📍 Nearby</button>
+    </div>
+  </div>
+
+  <h2 class="stackly-section-title">Your shopping list</h2>
+  <div class="stackly-list">
+    <label><input type="checkbox" checked> Tide PODS 42 ct</label>
+    <label><input type="checkbox" checked> Bounty Paper Towels 6 ct</label>
+    <label><input type="checkbox" checked> Colgate Toothpaste</label>
+  </div>
+</section>
+<div class="app">
+<header><div><div class="logo">Deal<span>Fuse</span></div><span class="beta">BETA</span></div><div class="search"><input id="q" value="laundry detergent, paper towels, toilet paper" placeholder="What are you shopping for?"><button onclick="build()">Find My Deals</button></div><div class="toplinks"><button type="button" onclick="showHelpChat()">💬 Help Chat</button><button type="button" onclick="showAbout()">About</button><button type="button" onclick="showHow()">How It Works</button><button type="button" onclick="showMembership()">Membership</button></div><button class="list">🛒 My List 3</button></header>
+<main id="main"></main></div>
+<script>
+const stores=[
+["CVS","$21.47","$31.52","59%","9 compatible offers",true],
+["Walgreens","$23.18","$29.81","56%","8 compatible offers"],
+["Target","$24.63","$28.36","53%","7 compatible offers"],
+["Walmart","$26.44","$26.55","50%","6 compatible offers"],
+["Kroger","$27.12","$25.87","49%","6 compatible offers"]];
+const items=[["Tide PODS 42 ct","$19.99","CVS"],["Bounty Paper Towels 6 ct","$14.99","Target"],["Charmin Ultra Soft 6 ct","$11.99","Walgreens"]];
+function build(){render()}
+
+function shell(title,subtitle,body){
+ main.innerHTML=`<div class="info-page"><button class="list" onclick="render()">← Back to DealFinder</button><h1>${title}</h1><p class="muted">${subtitle}</p>${body}</div>`;
+}
+function showAbout(){
+ shell("About Stackly","A smarter way to compare legitimate savings.",`
+ <div class="info-grid">
+  <div class="info-card"><h3>⚙️ Automatic Stacking</h3><p class="muted">Stackly does the coupon-matching work for the member and presents the strongest compatible combination.</p></div>
+  <div class="info-card"><h3>🔎 Find</h3><p class="muted">Search for one product or an entire shopping list.</p></div>
+  <div class="info-card"><h3>🧩 Fuse</h3><p class="muted">Compare sales, store offers, manufacturer coupons, rewards and permitted cashback opportunities.</p></div>
+  <div class="info-card"><h3>💰 Decide</h3><p class="muted">See store-by-store final prices and the strongest compatible combination before you shop.</p></div>
+ </div>
+ <h2>What makes Stackly better</h2>
+<div class="featuregrid">
+<div class="feature"><h3>🏆 Best Deal Score</h3><p class="muted">Rank stores by final price, savings percentage and number of compatible offers.</p></div>
+<div class="feature"><h3>🧾 Proof Behind Every Saving</h3><p class="muted">Show the offer source, expiration, restrictions and why a stack qualifies.</p></div>
+<div class="feature"><h3>🛒 Smart Shopping List</h3><p class="muted">Compare an entire basket instead of forcing shoppers to research products one at a time.</p></div>
+<div class="feature"><h3>🔔 Deal Alerts</h3><p class="muted">Notify members when a saved item reaches a target price or a new qualifying offer appears.</p></div>
+<div class="feature"><h3>📍 Store Trip Planning</h3><p class="muted">Show whether one store or a multi-store trip produces the best total savings.</p></div>
+<div class="feature"><h3>🛡️ Trust Layer</h3><p class="muted">Never label an offer “verified” without current source data and applicable terms.</p></div>
+</div>
+<h2>Our promise</h2>
+<div class="sf-visual" aria-hidden="true"><div class="sf-icon">🔎</div><div class="sf-arrow">→</div><div class="sf-icon">🧩</div><div class="sf-arrow">→</div><div class="sf-icon">🏆</div><div class="sf-arrow">→</div><div class="sf-icon">🛒</div></div><p>Stackly is designed to make couponing easier—not to promise discounts that cannot be used. Live offers must be verified for expiration dates, eligibility, quantity limits and stacking rules before Stackly labels a combination as compatible.</p>
+ <div class="legal-note">Stackly is an independent savings tool. Retailer, manufacturer, coupon publisher and cashback names remain the property of their respective owners. Access to third-party offers depends on authorized integrations, affiliate relationships, permitted links or other lawful data access.</div>`);
+}
+function showHow(){
+ shell("How Stackly Works","From your shopping list to your best legitimate savings.",`
+ <div class="info-grid">
+  <div class="info-card"><h3>1. Tell us what you need</h3><p class="muted">Type “diapers, wipes and detergent” or search for a single item.</p></div>
+  <div class="info-card"><h3>2. Compare stores</h3><p class="muted">Stackly organizes available prices and offers by retailer.</p></div>
+  <div class="info-card"><h3>3. Check compatibility</h3><p class="muted">The engine checks whether offers can be combined under their current terms.</p></div>
+ </div>
+ <div class="video-box"><div class="video-screen"><button class="play" type="button" onclick="playDemoVideo()">▶</button></div><div class="video-step" id="videoStep">30-second walkthrough · Tap play</div><p class="muted" style="color:#b9c2cd">Demo walkthrough of the Stackly experience. Live coupon availability will depend on authorized data sources.</p></div>
+ <div class="legal-note">We will not describe a coupon as “guaranteed,” “secret,” or “early” unless Stackly has lawful, verifiable access to that offer and its release terms.</div>`);
+}
+function playDemoVideo(){
+ const steps=["1/5 · Enter what you need","2/5 · Stackly compares participating stores","3/5 · Offers are grouped by type","4/5 · Compatible savings are combined","5/5 · Choose the store and shopping plan"];
+ let i=0, el=document.getElementById("videoStep"); el.textContent=steps[i];
+ const t=setInterval(()=>{i++;if(i>=steps.length){clearInterval(t);el.textContent="✓ Walkthrough complete";return}el.textContent=steps[i]},2200);
+}
+
+function showHelpChat(){
+ shell("Stackly Help Chat","Instant answers to common couponing questions — no AI required.",`
+ <div class="helpchat">
+  <div class="chatmsgs" id="chatMsgs"><div class="bubble bot"><b>Stackly Help</b><br>Hi! I can help you understand Stackly, coupons, stacking, email delivery and membership.</div></div>
+  <div class="quickq">
+   <button type="button" onclick="quickHelp('How does Stackly work?')">How does it work?</button>
+   <button type="button" onclick="quickHelp('What does stackable mean?')">What is stackable?</button>
+   <button type="button" onclick="quickHelp('How do I get coupons emailed?')">Email coupons</button>
+   <button type="button" onclick="quickHelp('How much is membership?')">Membership price</button>
+   <button type="button" onclick="quickHelp('Why can’t coupons be combined?')">Why can't I combine?</button>
+  </div>
+  <form class="chatinput" onsubmit="helpAsk(event)"><input id="helpInput" placeholder="Type your question…"><button type="submit">Send</button></form>
+ </div>
+ <div class="legal-note">This help chatbot uses a fixed knowledge base in the prototype. It does not make live retailer-policy determinations.</div>`);
+}
+function quickHelp(q){const i=document.getElementById("helpInput");if(i){i.value=q;i.focus();}}
+function helpAsk(e){
+ e.preventDefault();const i=document.getElementById("helpInput"),q=(i.value||"").trim();if(!q)return;
+ const box=document.getElementById("chatMsgs"),safe=q.replace(/[<>]/g,"");
+ box.innerHTML+=`<div class="bubble me">${safe}</div>`;
+ const l=q.toLowerCase();let a="I can help with Stackly basics, coupon types, stacking, email delivery and membership. Try a suggested question.";
+ if(l.includes("how does")||l.includes("work"))a="Search for an item or shopping list, review the savings preview, then become a member to unlock exact deal details and applicable offers.";
+ else if(l.includes("stackable")||l.includes("combine"))a="“Stackable” means the applicable offer terms allow the offers to be used together. Stackly should verify current terms before marking a combination compatible.";
+ else if(l.includes("email"))a="Create a Stackly account and opt in to receive selected coupons and deal alerts by email. Production email will include unsubscribe controls.";
+ else if(l.includes("membership")||l.includes("price")||l.includes("$5.99"))a="Stackly Member is $5.99 per month after a 5-day free trial. The tester does not process payments.";
+ else if(l.includes("why")&&l.includes("coupon"))a="Coupons may not combine because of quantity limits, qualifying-item rules, minimum spends, account restrictions, expiration, or terms that prohibit combining offers.";
+ else if(l.includes("cancel"))a="Production membership will include a clear cancellation option and renewal terms. This prototype does not process subscriptions.";
+ box.innerHTML+=`<div class="bubble bot"><b>Stackly Help</b><br>${a}</div>`;i.value="";box.scrollTop=box.scrollHeight;
+}
+function showMembership(){
+ shell("Stackly Membership","Unlock the exact deals, coupons and savings combinations.",`
+ <div class="plan" style="max-width:620px;border:2px solid #16834a">
+  <h3>Stackly Member</h3>
+  <div class="membershipprice">$5.99<span style="font-size:14px;font-weight:700"> / month</span></div>
+  <p><b>5-day free trial</b></p>
+  <ul>
+   <li>Unlock exact store and deal details</li>
+   <li>See applicable coupon information</li>
+   <li>View compatible stack combinations</li>
+   <li>See final estimated prices and savings</li>
+   <li>Save shopping lists</li>
+   <li>Opt in to selected deal/coupon emails</li>
+  </ul>
+  <button class="cta" onclick="signup('Stackly Member')">Start My 5-Day Free Trial →</button>
+ </div>
+ <p class="muted">After the 5-day free trial, membership is $5.99/month unless canceled before the trial ends. Production checkout will clearly disclose recurring billing and cancellation options.</p>
+ <div class="legal-note">This prototype does not process payments. The production signup flow should clearly disclose the trial length, recurring price, renewal and cancellation terms before checkout.</div>`);
+}
+function signup(plan){
+ shell("Create your Stackly account","Email delivery requires an account.",`
+ <div class="info-card"><h3>${plan}</h3><p class="muted">Demo signup form — no payment is processed in this tester.</p>
+ <form onsubmit="demoSignup(event)"><label>Email address<br><input id="email" type="email" required placeholder="you@example.com" style="width:100%;padding:12px;border:1px solid #d5d9de;border-radius:10px;margin-top:6px"></label><label style="display:block;margin-top:12px"><input type="checkbox" required> I agree to receive Stackly coupon/deal emails.</label><button class="cta" style="margin-top:14px" type="submit">Create Demo Account</button></form></div>
+ <div class="legal-note">Production email delivery will require a compliant email system, unsubscribe controls and a clear privacy policy. The tester does not send email.</div>`);
+}
+function demoSignup(e){e.preventDefault();alert("Demo account created. Production checkout and email delivery will be connected later.");}
+function render(){
+ main.innerHTML=`<section class="hero"><div class="sf-visual" aria-hidden="true"><div class="sf-icon">🧺</div><div class="sf-arrow">+</div><div class="sf-icon">🎟️</div><div class="sf-arrow">+</div><div class="sf-icon">💵</div><div class="sf-arrow">→</div><div class="sf-icon">🛒</div></div><h1>Find your best savings.</h1><p>Search for one product or your entire shopping list. Stackly shows a preview of potential savings, then members unlock the exact deal details.</p>
+ <div class="inputrow"><input id="bigq" value="laundry detergent, paper towels, toilet paper" placeholder="What are you shopping for?"><button onclick="renderResults()">Find My Savings →</button></div>
+ <div class="chips"><span class="chip">✓ CVS</span><span class="chip">✓ Walgreens</span><span class="chip">✓ Target</span><span class="chip">✓ Walmart</span><span class="chip">✓ Kroger</span><span class="chip">+ more</span></div>
+ <div class="goal"><button class="active">💰 Lowest savings cost</button><button>🏪 Best store</button><button>🎟 Most savings</button><button>📍 Nearby</button></div></section>
+
+ <div class="multi"><h2>Your search</h2><div class="item"><span>🛒</span><b id="searchSummary">Laundry detergent, paper towels & toilet paper</b><span>3 items</span></div></div>
+
+ <h2>🔥 Savings Preview</h2>
+ <p class="muted">See a preview now. Exact stores, coupons, stack combinations and final prices are available to members.</p>
+ <div class="summary">
+  <div class="stat">POTENTIAL SAVINGS<b>Up to 60%</b><span class="muted">preview estimate</span></div>
+  <div class="stat">OFFERS FOUND<b>7+</b><span class="muted">potential offers</span></div>
+  <div class="stat">STORES CHECKED<b>5+</b><span class="muted">participating stores</span></div>
+  <div class="stat">STACKS<b>Multiple</b><span class="muted">may be available</span></div>
+ </div>
+
+ <div class="stack-result best">
+  <div class="row"><div><span class="pill">AUTOMATIC STACK PREVIEW</span><h3>Stackly builds the stack for you</h3><p class="muted">No coupon hunting. No spreadsheet. No guessing which offers go together.</p></div><div class="membershipprice">5.99</div></div>
+  <div class="sf-photo" aria-hidden="true"><div class="scene"><div class="sf-product">🧺</div><div class="sf-product">🧻</div><div class="sf-product">🎟️</div><div class="sf-product">💵</div></div></div>
+  <div class="blurred">
+   <div class="line"><span>🏷️</span><span>Store sale</span><span class="amt">-$5.00</span></div>
+   <div class="line"><span>🎟️</span><span>Manufacturer coupon</span><span class="amt">-$2.00</span></div>
+   <div class="line"><span>🎁</span><span>Store reward</span><span class="amt">-$3.00</span></div>
+   <div class="line"><span>💵</span><span>Cashback</span><span class="amt">-$4.50</span></div>
+  </div>
+  <div class="unlockbar"><b>Members get the completed stack</b><br><span class="smallnote" style="color:#cbd2d9">Stackly identifies compatible offers, calculates the savings and gives you the shopping instructions.</span></div>
+  <div class="stack-actions"><button class="primary-stack" onclick="showMembership()">Unlock My Automatic Stack →</button></div>
+ </div>
+
+ <div class="info-page" style="margin-top:16px">
+  <h2 style="margin-top:0">🔒 Unlock Your Complete Savings</h2>
+  <p>Members unlock the information needed to actually shop the deal:</p>
+  <div class="featuregrid">
+   <div class="feature"><h3>🏪 Exact Store</h3><p class="muted">See where the strongest verified offer is available.</p></div>
+   <div class="feature"><h3>🎟️ Exact Coupons</h3><p class="muted">See applicable coupon details and source information.</p></div>
+   <div class="feature"><h3>🧩 Best Stack</h3><p class="muted">See compatible savings combinations and restrictions.</p></div>
+   <div class="feature"><h3>💵 Final Price</h3><p class="muted">See the estimated final price after applicable savings.</p></div>
+   <div class="feature"><h3>🛒 Shopping Plan</h3><p class="muted">Organize your list around the best available savings.</p></div>
+   <div class="feature"><h3>📧 Email Deals</h3><p class="muted">Opt in to receive selected deals and coupons by email.</p></div>
+  </div>
+  <div class="plan" style="margin-top:15px;border:2px solid #16834a">
+   <h3>Stackly Member</h3>
+   <div class="membershipprice">$5.99<span style="font-size:14px;font-weight:700"> / month</span></div>
+   <p><b>5-day free trial.</b> Then $5.99/month unless canceled before the trial ends.</p>
+   <button class="cta" onclick="showMembership()">Start My 5-Day Free Trial →</button>
+  </div>
+  <div class="legal-note">Savings previews are illustrative in this tester. Production results should be based on current authorized offer data. No payment is processed by this prototype.</div>
+ </div>
+
+ <div class="info-page">
+  <h2 style="margin-top:0">💬 Need Help?</h2>
+  <p class="muted">Use the Stackly Help Chat for common questions about coupons, stacking, membership and shopping lists.</p>
+  <button class="cta" onclick="showHelpChat()">Open Help Chat</button>
+ </div>`;
+}
+function renderResults(){
+ const q=(document.getElementById("bigq")?.value||"").trim()||"your shopping list";
+ render();
+ const s=document.getElementById("searchSummary"); if(s)s.textContent=q;
+ const hero=document.querySelector(".hero h1"); if(hero)hero.textContent="Savings preview for your search";
+ const p=document.querySelector(".hero p"); if(p)p.textContent="Stackly found potential savings opportunities. Become a member to unlock the exact deal details.";
+}
+function line(i,n,a){return `<div class="line"><span>${i}</span><span>${n}</span><span class="amt">${a}</span></div>`}
+function coupon(t,n,s,a){return `<div class="coupon"><span class="type">${t}</span><div><b>${n}</b><small>${s}</small></div><span class="amt">${a}</span><button class="add" onclick="this.innerText='✓'">＋</button></div>`}
+function showStack(s){alert(s+" full stack selected. The production version will show exact coupon terms, restrictions and activation links here.")}
+function renderResults(){let v=document.getElementById("bigq").value;render();document.querySelector(".hero h1").innerText="Best deals for your list";document.querySelector(".hero p").innerText="Everything related to “"+v+"” is compared below on one page."}
+render();
+</script>
+<script>
+function stacklySearch(){
+  const a=document.getElementById('stacklyQuickSearch');
+  const v=(a&&a.value||'').trim();
+  if(!v){ alert('Enter an item or shopping list first.'); return; }
+  alert('Stackly demo: building the best store + coupon stack for “'+v+'”.');
+}
+</script>
+</body></html>
